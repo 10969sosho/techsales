@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Insert history if status changed
             if ($statusChanged) {
                 query(
-                    "INSERT INTO lead_history (lead_id, user_id, old_status, new_status, changed_at) VALUES (?, ?, ?, ?, NOW())",
+                    "INSERT INTO lead_history (lead_id, changed_by, old_status, new_status, created_at) VALUES (?, ?, ?, ?, NOW())",
                     [$leadId, $user['id'], $oldStatus, $status]
                 );
             }
@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Record initial history
             query(
-                "INSERT INTO lead_history (lead_id, user_id, old_status, new_status, changed_at) VALUES (?, ?, NULL, 'raw', NOW())",
+                "INSERT INTO lead_history (lead_id, changed_by, old_status, new_status, created_at) VALUES (?, ?, NULL, 'raw', NOW())",
                 [$newId, $user['id']]
             );
 
